@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeNest</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f4f6fa;color:#101828}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:999px;padding:11px 20px;font-weight:700}
+.green{background:linear-gradient(90deg,#16a34a,#14b8a6);color:#fff}
+.ghost{background:#fff;color:#101828}
+header{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:14px 16px;background:#07182b;color:#fff}
+.logo{font-size:22px;font-weight:800}.logo span{color:#22c55e}
+#hero{background:radial-gradient(circle at top,#12436a,#04101f 70%);color:#fff;text-align:center;padding:60px 20px;min-height:90vh}
+#hero h1{font-size:36px;margin-bottom:14px}#hero p{color:#cbd5e1;margin-bottom:28px}
+#hero button{margin:6px;min-width:220px}
+#app{display:none}
+nav{display:flex;overflow-x:auto;background:#07182b}
+nav button{background:none;color:#fff;border-radius:0;white-space:nowrap}
+nav button.on{background:#123c78}
+main{max-width:640px;margin:auto;padding:16px}
+section{display:none}section.on{display:block}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #0001}
+select,input{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:10px;margin:6px 0 10px;background:#fff}
+#price{font-size:32px;font-weight:800;text-align:center}
+#circles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.c{aspect-ratio:1;border-radius:50%;border:4px solid #d9dee6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.c small{font-weight:500;font-size:11px}
+.c.hi{border-color:#16a34a}.c.lo{border-color:#dc2626}.c.now{background:#dbeafe}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
+.warn{background:#fef9c3;font-size:13px;padding:12px 16px;text-align:center}
+#hero .badge{display:inline-block;border:1px solid #22c55e66;border-radius:999px;padding:8px 16px;color:#bbf7d0;margin-bottom:22px;font-size:14px}
+#hero h1 em{font-style:normal;color:#22c55e}
+#hero .ticks{margin-top:18px;font-size:14px;color:#cbd5e1;line-height:2}
+.banner{background:#b91c1c;color:#fff;overflow:hidden;white-space:nowrap;padding:7px 0;font-weight:700}
+.banner span{display:inline-block;padding-left:100%;animation:run 18s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tiles button{background:#fff;border-radius:12px;border-left:5px solid var(--k);box-shadow:0 2px 10px #0001;padding:20px 12px;text-align:left;color:#101828}
+#market-card{display:none}
+#msg{color:#b91c1c;text-align:center;padding:6px}
+</style>
+<style>
+body{background:#fff;padding-bottom:20px}
+header{background:#ecfdf5;color:#101828;border-bottom:1px solid #d1fae5;position:sticky;top:0;z-index:5}
+.logo span{color:#16a34a}
+#loginTop{background:#7c3aed;color:#fff}
+#account{border-radius:999px;font-weight:700;color:#0f766e!important}
+#hero{background:radial-gradient(circle at 80% 10%,#155e75,transparent 45%),radial-gradient(circle at 10% 70%,#14532d,transparent 45%),#04101f}
+nav{background:#07182b;position:sticky;top:69px;z-index:4}
+nav button{padding:12px 18px;display:flex;flex-direction:column;align-items:center;font-size:13px;gap:3px}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{background:#123c78;box-shadow:inset 0 -4px #38bdf8}
+.search{display:flex;border:1px solid #d0d5dd;border-radius:12px;overflow:hidden;margin-bottom:16px}
+.search input{border:0;margin:0}
+.search b{background:#123c78;color:#fff;padding:11px 18px}
+.tiles button{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e4e7ec;border-left:6px solid var(--k);border-radius:14px}
+.tiles i{font-style:normal;font-size:24px;background:#eef2ff;border-radius:12px;padding:8px}
+.card{border:1px solid #e4e7ec}
+.signals{background:#f0fdfa;border:1px solid #ccfbf1;border-radius:20px;padding:16px;margin-bottom:14px}
+.signals h2:before{content:"●";color:#14b8a6;margin-right:8px}
+#trends .row{background:#fff;border:1px solid #fecdd3;border-radius:16px;padding:14px;margin-top:10px;flex-direction:column;gap:6px}
+#trends .row span{color:#0f766e;font-weight:700}
+#trade{background:#0d0c0b;color:#f2f2f2;border-radius:16px;padding:10px}
+.t-box{background:#161615;border-radius:12px;padding:12px}
+#trade select,#trade input{background:#1b222b;color:#fff;border-color:#2b323b;font-weight:700}
+#tprice{color:#9ca3af;text-align:center}
+#tcircles{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 8px;padding:20px 0 24px}
+.ring{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.ring div{width:84%;height:84%;border-radius:50%;background:#0d0c0b;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.ring small{font-weight:400;font-size:11px;color:#cbd5e1}
+.ring.now{transform:scale(1.14)}
+.ring.now:after{content:"▲";position:absolute;bottom:-18px;color:#ff6444;font-size:13px}
+#mode{text-align:center;font-size:13px;color:#fbbf24;margin-bottom:8px}
+.t-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{border-radius:10px;color:#fff;font-size:20px;padding:14px 8px}
+.side small{display:block;font-size:12px;font-weight:400;margin-top:8px}
+#buyA{background:#00a79e}#buyB{background:#cc2e3d}
+.side:disabled{opacity:.5}
+#result{margin:12px 0;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Trade<span>Nest</span></div>
+  <select id="account" hidden style="max-width:210px;margin:0;color:#000"></select>
+  <button class="ghost" id="loginTop">Log in</button>
+</header>
+<div id="msg"></div>
+
+<div id="hero">
+  <div class="badge">Independent tools for Deriv users</div>
+  <h1>Welcome to <br>Trade<em>Nest</em></h1>
+  <p>Your workspace for market analysis and live digit statistics.</p>
+  <button class="green" id="loginBig">Log in with Deriv</button><br>
+  <button class="ghost" id="signup">Sign up</button><br>
+  <button class="ghost" id="preview">View analysis tools</button>
+  <div class="ticks">✓ Log in securely with Deriv<br>✓ Practise on a demo account</div>
+</div>
+
+<div id="app">
+  <div class="banner"><span>Welcome to TradeNest. Merry Christmas! Trading is risky, practise on demo first.</span></div>
+  <nav>
+    <button data-t="dash" class="on"><i>🏠</i>Dashboard</button>
+    <button data-t="trade"><i>💱</i>Trade</button>
+    <button data-t="circles-tab"><i>⭕</i>D-Circles</button>
+    <button data-t="signals"><i>📈</i>Signals</button>
+    <button data-t="bots"><i>🤖</i>Bots</button>
+    <button data-t="copy"><i>👥</i>Copy Trading</button>
+  </nav>
+  <main>
+    <div class="card" id="market-card">
+      <label>Market
+        <select id="market">
+          <option value="R_10">Volatility 10</option><option value="R_25">Volatility 25</option>
+          <option value="R_50">Volatility 50</option><option value="R_75">Volatility 75</option>
+          <option value="R_100" selected>Volatility 100</option>
+          <option value="1HZ10V">Volatility 10 (1s)</option><option value="1HZ100V">Volatility 100 (1s)</option>
+        </select>
+      </label>
+      <label>Ticks to analyse (50 to 5000)<input id="count" type="number" value="1000" min="50" max="5000"></label>
+      <div id="price">--</div>
+    </div>
+    <section id="dash" class="on">
+      <div class="search"><input id="find" placeholder="Search tools..."><b>🔍</b></div>
+      <div class="tiles">
+        <button style="--k:#123c78" data-go="bots"><i>📱</i>Load Bot</button>
+        <button style="--k:#d97706" data-go="bots"><i>⭐</i>Premium Bots</button>
+        <button style="--k:#0d9488" data-go="bots"><i>🤖</i>Free Bots</button>
+        <button style="--k:#6366f1" data-go="circles-tab"><i>🔍</i>Analysis Tool</button>
+      </div>
+      <div class="card"><h3>Account</h3><p id="bal">Log in to see your balance.</p></div>
+      <div class="signals"><h2>Live Digit Trends</h2><small>Last 1000 ticks. Past results, not trade advice.</small><div id="trends">Loading...</div></div>
+    </section>
+    <section id="trade">
+      <div class="t-box">
+        <select id="tmarket" aria-label="Market"></select>
+        <div id="tprice">--</div>
+      </div>
+      <div id="tcircles"></div>
+      <div id="mode">Log in to trade</div>
+      <div class="t-box">
+        <select id="type" aria-label="Trade type"><option value="eo">Even / Odd</option><option value="rf">Rise / Fall</option><option value="ou">Over / Under</option></select>
+        <label id="bar-row" hidden>Digit (1 to 8)<input id="barrier" type="number" value="4" min="1" max="8"></label>
+        <div class="t-two">
+          <label>Ticks (1 to 10)<input id="dur" type="number" value="5" min="1" max="10"></label>
+          <label>Stake<input id="stake" type="number" value="1" min="0.35" step="0.01"></label>
+        </div>
+        <div class="t-two">
+          <button class="side" id="buyA"></button>
+          <button class="side" id="buyB"></button>
+        </div>
+        <p id="result"></p>
+        <small>One tap buys on demo. Real accounts ask you to confirm. Includes 2% app markup.</small>
+      </div>
+    </section>
+    <section id="circles-tab">
+      <div class="card"><h3>Last digit distribution</h3><div id="circles"></div></div>
+    </section>
+    <section id="signals">
+      <div class="card"><h3>Digit statistics</h3><div id="stats"></div>
+      <p><small>These describe past ticks only. They do not predict the next tick.</small></p></div>
+    </section>
+    <section id="bots"><div class="card"><h3>Bot builder and free bots</h3><p>Coming in the next stage.</p></div></section>
+    <section id="copy"><div class="card"><h3>Copy trading</h3><p>Coming in a later stage.</p></div></section>
+  </main>
+</div>
+<div class="warn">Risk warning: trading is risky and you can lose your money. Nothing here is financial advice. This is an independent site, not owned by Deriv. A 2% app markup applies to trades placed through this app.</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let cfg = {}, token = sessionStorage.getItem('token'), pub, acc, accounts = [], digits = [], pip = 2;
+
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const rand = () => b64(crypto.getRandomValues(new Uint8Array(48)));
+const showApp = () => { $('hero').style.display = 'none'; $('app').style.display = 'block'; if (!pub) { connect(); trends(); } };
+
+async function login(signup) {
+  if (!cfg.appId) return $('msg').textContent = 'Set DERIV_APP_ID on the server first.';
+  const verifier = rand(), state = rand();
+  sessionStorage.setItem('verifier', verifier);
+  sessionStorage.setItem('state', state);
+  const challenge = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  const p = new URLSearchParams({ response_type:'code', client_id:cfg.appId, redirect_uri:cfg.redirectUri,
+    scope:'trade', state, code_challenge:challenge, code_challenge_method:'S256' });
+  if (signup) p.set('prompt', 'registration');
+  location.href = 'https://auth.deriv.com/oauth2/auth?' + p;
+}
+
+async function api(url, options = {}) {
+  const r = await fetch(url, { ...options, headers: { Authorization: 'Bearer ' + token, ...options.headers } });
+  if (r.status === 401) logout();
+  if (!r.ok) throw new Error('Deriv request failed (' + r.status + ')');
+  return r.json();
+}
+
+function logout() { sessionStorage.removeItem('token'); location.href = location.pathname; }
+
+async function loadAccounts() {
+  accounts = (await api('/api/accounts')).data || [];
+  $('account').innerHTML = '';
+  accounts.forEach(a => $('account').add(new Option(`${a.account_type || ''} ${a.account_id}`, a.account_id)));
+  const demo = accounts.find(a => a.account_type === 'demo');
+  if (demo) $('account').value = demo.account_id;
+  $('account').hidden = false;
+  watchBalance();
+}
+
+async function watchBalance() {
+  const id = $('account').value;
+  if (!id) return;
+  if (acc) { acc.onmessage = acc.onclose = null; acc.close(); }
+  busy = false; payouts = {}; $('result').textContent = '';
+  const a = accounts.find(x => x.account_id === id);
+  currency = a.currency;
+  accountType = a.account_type;
+  $('mode').textContent = (a.account_type === 'demo' ? 'DEMO account' : '⚠ REAL MONEY account') + ' (' + currency + ')';
+  $('bal').textContent = 'Loading balance...';
+  const { data } = await api('/api/otp/' + id, { method:'POST' });
+  acc = new WebSocket(data.url);
+  acc.onopen = () => { acc.send(JSON.stringify({ balance:1, subscribe:1 })); refreshTrade(); };
+  acc.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.balance) $('bal').textContent = `${id}: ${m.balance.balance} ${m.balance.currency}`;
+    if (m.error) { busy = false; drawSides(); $('result').textContent = m.error.message; }
+    else onTrade(m);
+  };
+  const socket = acc;
+  const ping = setInterval(() => socket.readyState === 1 && socket.send('{"ping":1}'), 30000);
+  acc.onclose = () => { clearInterval(ping); payouts = {}; $('mode').textContent = 'Disconnected. Refresh the page and check your Deriv history before trading again.'; };
+}
+
+let currency, accountType, busy = false, reqId = 0, contractId, payouts = {}, prevPrice;
+const SIDES = { eo:[['DIGITEVEN','Even'],['DIGITODD','Odd']], rf:[['CALL','Rise'],['PUT','Fall']], ou:[['DIGITOVER','Over'],['DIGITUNDER','Under']] };
+
+function send(msg) {
+  if (!acc || acc.readyState !== 1) { $('result').textContent = 'Log in first, or refresh the page.'; return false; }
+  acc.send(JSON.stringify(msg));
+  return true;
+}
+
+function params(i) {
+  const type = $('type').value, amount = Number($('stake').value), duration = Number($('dur').value), digit = Number($('barrier').value);
+  if (!(amount >= 0.35) || !Number.isInteger(duration) || duration < 1 || duration > 10) return null;
+  const p = { contract_type:SIDES[type][i][0], currency, underlying_symbol:$('market').value, amount, basis:'stake', duration, duration_unit:'t' };
+  if (type === 'ou') {
+    if (!Number.isInteger(digit) || digit < 1 || digit > 8) return null;
+    p.barrier = String(digit);
+  }
+  return p;
+}
+
+function drawSides() {
+  ['buyA','buyB'].forEach((id, i) => {
+    $(id).innerHTML = `${SIDES[$('type').value][i][1]}<small>Payout ${payouts[i] ? payouts[i] + ' ' + currency : '--'}</small>`;
+    $(id).disabled = busy;
+  });
+}
+
+function quotes() {
+  if (!acc || acc.readyState !== 1 || !$('trade').classList.contains('on')) return;
+  reqId += 2;
+  [0, 1].forEach(i => { const p = params(i); if (p) send({ proposal:1, ...p, req_id:reqId + i }); });
+}
+
+function refreshTrade() { payouts = {}; reqId += 2; $('bar-row').hidden = $('type').value !== 'ou'; drawSides(); quotes(); }
+setInterval(quotes, 5000);
+
+function onTrade(m) {
+  if (m.msg_type === 'proposal' && (m.req_id === reqId || m.req_id === reqId + 1)) {
+    payouts[m.req_id - reqId] = m.proposal.payout;
+    drawSides();
+  }
+  if (m.msg_type === 'buy') {
+    contractId = m.buy.contract_id;
+    $('result').textContent = 'Bought. Waiting for the result...';
+    send({ proposal_open_contract:1, contract_id:contractId, subscribe:1 });
+  }
+  const c = m.proposal_open_contract;
+  if (c && c.contract_id === contractId && c.is_sold) {
+    busy = false; drawSides();
+    $('result').textContent = `${c.profit >= 0 ? 'Won' : 'Lost'}: ${c.profit} ${currency}`;
+  }
+}
+
+function buy(i) {
+  if (busy) return;
+  const p = params(i);
+  if (!p) return $('result').textContent = 'Check the stake, ticks and digit.';
+  if (accountType !== 'demo' && !confirm(`REAL MONEY: buy ${SIDES[$('type').value][i][1]} for ${p.amount} ${currency}?`)) return;
+  if (send({ buy:'1', price:p.amount, parameters:p })) { busy = true; drawSides(); $('result').textContent = 'Buying...'; }
+}
+
+function connect() {
+  if (pub) { pub.onclose = null; pub.close(); }
+  digits = []; prevPrice = undefined; render(); $('price').textContent = $('tprice').textContent = '--';
+  const n = Math.min(5000, Math.max(50, parseInt($('count').value) || 1000));
+  const symbol = $('market').value;
+  pub = new WebSocket('wss://api.derivws.com/trading/v1/options/ws/public');
+  const socket = pub;
+  socket.onopen = () => socket.send(JSON.stringify({ ticks_history:symbol, count:n, end:'latest', style:'ticks', subscribe:1 }));
+  socket.onmessage = e => {
+    if (socket !== pub) return;
+    const m = JSON.parse(e.data);
+    if (m.error) return $('msg').textContent = m.error.message;
+    if (m.pip_size !== undefined) pip = m.pip_size;
+    if (m.history) digits = m.history.prices.map(lastDigit);
+    if (m.tick) {
+      pip = m.tick.pip_size ?? pip;
+      digits.push(lastDigit(m.tick.quote));
+      if (digits.length > n) digits.shift();
+      $('price').textContent = Number(m.tick.quote).toFixed(pip);
+      const diff = prevPrice === undefined ? 0 : m.tick.quote - prevPrice;
+      prevPrice = m.tick.quote;
+      $('tprice').textContent = `${$('price').textContent}  ${diff >= 0 ? '▲' : '▼'} ${Math.abs(diff).toFixed(pip)}`;
+    }
+    render();
+  };
+  socket.onclose = () => setTimeout(() => { if (socket === pub) connect(); }, 3000);
+}
+
+const lastDigit = q => Number(Number(q).toFixed(pip).slice(-1));
+
+function trends() {
+  const names = { R_10:'Volatility 10', R_25:'Volatility 25', R_50:'Volatility 50', R_75:'Volatility 75', R_100:'Volatility 100' };
+  const ws = new WebSocket('wss://api.derivws.com/trading/v1/options/ws/public');
+  const rows = {};
+  ws.onopen = () => Object.keys(names).forEach(s => ws.send(JSON.stringify({ ticks_history:s, count:1000, end:'latest', style:'ticks' })));
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (!m.history) return;
+    const s = m.echo_req.ticks_history;
+    const d = m.history.prices.map(q => Number(Number(q).toFixed(m.pip_size).slice(-1)));
+    const share = f => d.filter(f).length * 100 / d.length;
+    const over = share(x => x > 4), even = share(x => x % 2 === 0);
+    rows[s] = `<div class="row"><b>${names[s]}</b><span>${over >= 50 ? 'Over 4' : 'Under 5'} ${Math.max(over, 100-over).toFixed(1)}% · ${even >= 50 ? 'Even' : 'Odd'} ${Math.max(even, 100-even).toFixed(1)}%</span></div>`;
+    $('trends').innerHTML = Object.keys(names).map(k => rows[k] || '').join('');
+    if (Object.keys(rows).length === 5) ws.close();
+  };
+  setTimeout(trends, 30000);
+}
+
+function render() {
+  const total = digits.length;
+  const counts = Array(10).fill(0);
+  digits.forEach(d => counts[d]++);
+  const max = Math.max(...counts), min = Math.min(...counts);
+  const pct = v => total ? (v * 100 / total).toFixed(1) + '%' : '--';
+  $('circles').innerHTML = counts.map((c, d) =>
+    `<div class="c ${total && c === max ? 'hi' : ''} ${total && c === min ? 'lo' : ''} ${d === digits[total-1] ? 'now' : ''}">${d}<small>${pct(c)}</small></div>`).join('');
+  $('tcircles').innerHTML = counts.map((c, d) => {
+    const color = total && c === max ? '#00a79e' : total && c === min ? '#cc2e3d' : '#555';
+    const arc = total ? Math.min(360, c / total * 1000) : 0;
+    return `<div class="ring ${d === digits[total-1] ? 'now' : ''}" style="background:conic-gradient(from ${180 - arc/2}deg,${color} ${arc}deg,#222 0)"><div>${d}<small>${pct(c)}</small></div></div>`;
+  }).join('');
+  const sum = f => counts.reduce((s, c, d) => s + (f(d) ? c : 0), 0);
+  $('stats').innerHTML = [['Even', d => d % 2 === 0], ['Odd', d => d % 2], ['Over 4', d => d > 4], ['Under 5', d => d < 5]]
+    .map(([name, f]) => `<div class="row"><b>${name}</b><span>${pct(sum(f))}</span></div>`).join('');
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button, section').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); $(b.dataset.t).classList.add('on');
+  $('market-card').style.display = ['circles-tab','signals'].includes(b.dataset.t) ? 'block' : 'none';
+});
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => document.querySelector(`nav [data-t="${b.dataset.go}"]`).click());
+$('find').oninput = e => document.querySelectorAll('.tiles button').forEach(b => b.style.display = b.textContent.toLowerCase().includes(e.target.value.toLowerCase()) ? '' : 'none');
+$('tmarket').innerHTML = $('market').innerHTML;
+$('tmarket').value = $('market').value;
+$('tmarket').onchange = () => { $('market').value = $('tmarket').value; connect(); refreshTrade(); };
+$('market').addEventListener('change', () => { $('tmarket').value = $('market').value; refreshTrade(); });
+['type','barrier','dur','stake'].forEach(i => $(i).addEventListener('input', refreshTrade));
+$('buyA').onclick = () => buy(0);
+$('buyB').onclick = () => buy(1);
+document.querySelector('[data-t=trade]').addEventListener('click', () => setTimeout(quotes));
+drawSides();
+$('loginTop').onclick = () => token ? logout() : login();
+$('loginBig').onclick = () => login();
+$('signup').onclick = () => login(true);
+$('preview').onclick = showApp;
+$('market').onchange = $('count').onchange = () => connect();
+$('account').onchange = () => watchBalance().catch(e => $('msg').textContent = e.message);
+
+(async () => {
+  try {
+    cfg = await (await fetch('/config')).json();
+    const q = new URLSearchParams(location.search);
+    if (q.get('code')) {
+      history.replaceState({}, '', location.pathname);
+      if (q.get('state') !== sessionStorage.getItem('state')) throw new Error('Login check failed. Try again.');
+      const r = await fetch('/api/token', { method:'POST', body: JSON.stringify({ code:q.get('code'), verifier:sessionStorage.getItem('verifier') }) });
+      const t = await r.json();
+      sessionStorage.removeItem('verifier'); sessionStorage.removeItem('state');
+      if (!t.access_token) throw new Error('Login failed. Try again.');
+      token = t.access_token;
+      sessionStorage.setItem('token', token);
+    }
+    if (token) { $('loginTop').textContent = 'Log out'; showApp(); await loadAccounts(); }
+  } catch (e) { $('msg').textContent = e.message; }
+})();
+</script>
+</body>
+</html>
