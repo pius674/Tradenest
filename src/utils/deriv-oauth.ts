@@ -8,7 +8,7 @@
  */
 
 // Public identifier of your OAuth app (not a secret). Register it at developers.deriv.com → Apps.
-export const DERIV_CLIENT_ID = '35gHd4aCNbPi1IbUvinvs';
+export const DERIV_CLIENT_ID = '35kw85F19Xqon6qYoPz68';
 
 export const DERIV_AUTH_URL = 'https://auth.deriv.com/oauth2/auth';
 const API_BASE_URL = '';
