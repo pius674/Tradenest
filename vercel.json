@@ -1,0 +1,21 @@
+{
+    "outputDirectory": "dist",
+    "installCommand": "npm install --legacy-peer-deps",
+    "buildCommand": "npm run build",
+    "framework": null,
+    "rewrites": [
+        {
+            "source": "/((?!api/).*)",
+            "destination": "/index.html"
+        }
+    ],
+    "headers": [
+        {
+            "source": "/(.*)",
+            "headers": [
+                { "key": "Cross-Origin-Opener-Policy", "value": "unsafe-none" },
+                { "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" }
+            ]
+        }
+    ]
+}

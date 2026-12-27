@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1",
+    "name": "Expert Speed Bot",
+    "description": "Advanced speed trading bot with optimized entry and exit points for quick trades.",
+    "fileName": "Expert_Speed_Bot.xml",
+    "category": "Speed Trading",
+    "icon": "⚡",
+    "visible": true
+  },
+  {
+    "id": "2",
+    "name": "Candle Mine Bot",
+    "description": "Analyzes candlestick patterns to identify profitable trading opportunities.",
+    "fileName": "Candle_Mine_Bot.xml",
+    "category": "Pattern Analysis",
+    "icon": "🕯️",
+    "visible": true
+  },
+  {
+    "id": "4",
+    "name": "AI Entry Point Bot",
+    "description": "AI-powered bot that identifies optimal entry points for maximum profit.",
+    "fileName": "AI_with_Entry_Point_1765711647658.xml",
+    "category": "AI Trading",
+    "icon": "🤖",
+    "visible": true
+  },
+  {
+    "id": "5",
+    "name": "Alex Speed Bot EXPRO2",
+    "description": "Enhanced speed trading bot with advanced algorithms for rapid execution.",
+    "fileName": "ALEXSPEEDBOT__EXPRO2_(2)_(1)_1765711647659.xml",
+    "category": "Speed Trading",
+    "icon": "🚀",
+    "visible": true
+  },
+  {
+    "id": "6",
+    "name": "Alpha AI Two Predictions",
+    "description": "Dual prediction AI system for higher accuracy in market forecasting.",
+    "fileName": "Alpha_Ai_Two_Predictions__1765711647659.xml",
+    "category": "AI Trading",
+    "icon": "🎯",
+    "visible": true
+  },
+  {
+    "id": "7",
+    "name": "Auto C4 Volt Premium",
+    "description": "Premium automated trading bot with advanced market analysis features.",
+    "fileName": "Auto_C4_Volt_Premium.xml",
+    "category": "Premium",
+    "icon": "⚡",
+    "visible": true
+  },
+  {
+    "id": "8",
+    "name": "Binary Flipper AI Plus",
+    "description": "AI-enhanced binary options trading bot with flip strategy optimization.",
+    "fileName": "BINARY_FLIPPER_AI_ROBOT_PLUS_+_1765711647660.xml",
+    "category": "AI Trading",
+    "icon": "🔄",
+    "visible": true
+  }
+]
